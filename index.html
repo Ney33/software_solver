@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Linear Solver Pro</title>
+
+  <link  rel="stylesheet" href="style.css"
+  >
+
+</head>
+
+<body>
+
+  <header class="header">
+
+    <div class="header-content">
+      <h1>Linear Solver Pro</h1>
+    </div>
+
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+
+      <h2>Configuración del Modelo</h2>
+
+      <div class="grid">
+
+        <div class="field">
+
+          <label for="variables">Número de variables</label>
+
+          <input
+            type="number"
+            id="variables"
+            min="1"
+            value="2"
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="constraints">Número de restricciones</label>
+
+          <input
+            type="number"
+            id="constraints"
+            min="1"
+            value="2"
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="objective">Tipo de problema</label>
+
+          <select id="objective">
+
+            <option value="max">Maximizar </option>
+
+            <option value="min">Minimizar</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <div class="actions">
+
+        <button id="generateBtn">Generar Modelo</button>
+
+        <button id="resetBtn">Reiniciar</button>
+
+        <button id="exampleBtn">Cargar Ejemplo</button>
+
+      </div>
+
+    </section>
+    
+    <section
+      id="modelPanel"
+      class="card hidden"
+    >
+
+      <h2>Modelo Matemático</h2>
+
+      <!-- FUNCIÓN OBJETIVO -->
+
+      <div id="objectiveArea"></div>
+
+      <!-- RESTRICCIONES -->
+
+      <div id="constraintsArea"></div>
+
+      <!-- BOTÓN RESOLVER -->
+
+      <button
+        id="solveBtn"
+        class="solve-btn"
+      >Resolver Modelo</button>
+
+    </section>
+
+    <!-- ======================================== -->
+    <!-- RESULTADOS -->
+    <!-- ======================================== -->
+
+    <section
+      id="resultsPanel"
+      class="card hidden"
+    >
+
+      <h2>Resultados</h2>
+
+      <!-- RESULTADO FINAL -->
+
+      <div id="solution"></div>
+
+      <!-- ITERACIONES -->
+
+      <div id="iterations"></div>
+
+    </section>
+
+  </main>
+
+  <script src="simplex.js"></script>
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>
